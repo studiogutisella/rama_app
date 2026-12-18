@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rama · desglose visual de tareas</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4" fill="%23E0A64B"/><circle cx="19" cy="6" r="2.4" fill="%23E0A64B"/><circle cx="19" cy="18" r="2.4" fill="%23E0A64B"/><path d="M7 11 17 6.7M7 13l10 4.3" stroke="%23E0A64B" stroke-width="1.6"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- sprite de iconos (trazos simples, estilo línea) -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3 8a9 9 0 1 1-.5 5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><circle cx="19" cy="18.5" r="2.5"/><path d="M7.2 11 16.6 6.4M7.2 13l9.4 4.6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 15l3-3 3 3"/></symbol>
+</svg>
+
+<header>
+  <div class="brand">
+    <svg class="mark ic" aria-hidden="true"><use href="#i-logo"/></svg>
+    <div class="tt"><h1>Rama</h1><span>DESGLOSE VISUAL DE TAREAS</span></div>
+  </div>
+  <div class="hright">
+    <span class="stats" id="stats" aria-live="polite">—</span>
+    <button class="hbtn" id="undoBtn" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled><svg class="ic"><use href="#i-undo"/></svg></button>
+    <button class="hbtn" id="redoBtn" title="Rehacer (Ctrl+Y)" aria-label="Rehacer" disabled><svg class="ic"><use href="#i-redo"/></svg></button>
+    <button class="hbtn" id="exportJsonBtn" title="Exportar árbol (.json)" aria-label="Exportar árbol en JSON"><svg class="ic"><use href="#i-export"/></svg></button>
+    <button class="hbtn" id="importJsonBtn" title="Importar árbol (.json)" aria-label="Importar árbol desde JSON"><svg class="ic"><use href="#i-import"/></svg></button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="hbtn" id="resetBtn" title="Empezar de cero" aria-label="Empezar de cero"><svg class="ic"><use href="#i-new"/></svg></button>
+  </div>
+</header>
+
+<div class="viewport" id="viewport">
+  <div class="world" id="world">
+    <svg class="edges" id="edges"></svg>
+    <div class="nodes" id="nodes"></div>
+  </div>
+</div>
+
+<div class="dirchip" title="Los pasos más profundos (izquierda) son los prerrequisitos que se ejecutan primero; la raíz, a la derecha, es el objetivo final.">
+  <svg width="46" height="14" viewBox="0 0 46 14" aria-hidden="true">
+    <circle cx="7" cy="7" r="3.4" class="dA"/>
+    <circle cx="23" cy="7" r="3.4" class="dB"/>
+    <rect x="35.6" y="3.6" width="6.8" height="6.8" rx="1.6" class="dC"/>
+    <path d="M10.8 7h8.4M26.8 7h6.8" class="dL"/>
+  </svg>
+  <span>se ejecuta en este orden</span>
+</div>
+
+<div class="hint">
+  <span><kbd>Tab</kbd> subpaso</span>
+  <span><kbd>⏎</kbd> hermano</span>
+  <span><kbd>Espacio</kbd> listo</span>
+  <span><kbd>Alt</kbd>+<kbd>↑↓</kbd> mover</span>
+  <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> deshacer</span>
+  <span><kbd>Supr</kbd> eliminar</span>
+</div>
+
+<div class="zoomer">
+  <button id="zoomout" title="Alejar" aria-label="Alejar"><svg class="ic"><use href="#i-minus"/></svg></button>
+  <span class="zval" id="zval" title="Restablecer zoom al 100%" role="button" tabindex="0" aria-label="Restablecer zoom al 100%">100%</span>
+  <button id="zoomin" title="Acercar" aria-label="Acercar"><svg class="ic"><use href="#i-plus"/></svg></button>
+  <button id="fitBtn" title="Ajustar a pantalla" aria-label="Ajustar a pantalla"><svg class="ic"><use href="#i-fit"/></svg></button>
+</div>
+
+<button class="fab" id="fab" aria-expanded="false" aria-controls="panel" title="Recorre el árbol de abajo hacia arriba y genera la lista ordenada de ejecución">
+  <svg class="ic"><use href="#i-list"/></svg>Generar lista
+</button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Lista de tareas generada">
+  <div class="phead">
+    <h2>Lista de tareas</h2>
+    <button class="pclose" id="closeP" title="Cerrar" aria-label="Cerrar panel"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pstats"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div>
+  <p class="pmeta" id="pmeta">De lo más pequeño al objetivo final</p>
+  <div class="tabs">
+    <button class="tab on" data-fmt="plain">Lista</button>
+    <button class="tab" data-fmt="md">Checklist</button>
+  </div>
+
+  <div class="opts">
+    <span class="ogroup">OPCIONES DE SALIDA</span>
+    <div class="ogrid">
+      <label class="opt" title="Añade casillas [ ] / [x] en formato Checklist">
+        <input type="checkbox" data-opt="checklist"><i><svg class="ic"><use href="#i-check"/></svg></i><span>checklist</span>
+      </label>
+      <label class="opt" title="Numera las tareas en su orden de ejecución (01., 02., …)">
+        <input type="checkbox" data-opt="numbers"><i><svg class="ic"><use href="#i-check"/></svg></i><span>numeración</span>
+      </label>
+      <label class="opt" title="Sangra cada tarea según su nivel jerárquico; si lo desactivas, la lista sale plana">
+        <input type="checkbox" data-opt="indent"><i><svg class="ic"><use href="#i-check"/></svg></i><span>sangría</span>
+      </label>
+      <label class="opt" title="Incluye la tarea raíz (el objetivo) en la lista">
+        <input type="checkbox" data-opt="root"><i><svg class="ic"><use href="#i-check"/></svg></i><span>incluir objetivo</span>
+      </label>
+      <label class="opt" title="Oculta las tareas ya completadas">
+        <input type="checkbox" data-opt="pending"><i><svg class="ic"><use href="#i-check"/></svg></i><span>solo pendientes</span>
+      </label>
+      <label class="opt" title="Deja una línea en blanco entre cada rama principal">
+        <input type="checkbox" data-opt="blocks"><i><svg class="ic"><use href="#i-check"/></svg></i><span>separar bloques</span>
+      </label>
+      <label class="opt" title="Añade el título y el progreso actual al inicio">
+        <input type="checkbox" data-opt="summary"><i><svg class="ic"><use href="#i-check"/></svg></i><span>resumen arriba</span>
+      </label>
+      <label class="opt" title="Muestra primero el objetivo y luego los sub-pasos">
+        <input type="checkbox" data-opt="reverse"><i><svg class="ic"><use href="#i-check"/></svg></i><span>invertir orden</span>
+      </label>
+    </div>
+    <div class="pfx">
+      <svg class="ic"><use href="#i-tag"/></svg>
+      <input id="oPrefix" type="text" maxlength="48" spellcheck="false" autocomplete="off"
+             placeholder="prefijo de lote · p. ej. Proyecto X">
+      <button id="pfxClear" class="pfx-x" title="Quitar prefijo" aria-label="Quitar prefijo" hidden><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="pfxhint" id="pfxHint"></p>
+  </div>
+
+  <pre class="out" id="out"></pre>
+  <div class="pfoot">
+    <button class="btn btn-pri" id="copyBtn"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button>
+    <button class="btn btn-sec" id="dlBtn"><svg class="ic"><use href="#i-dl"/></svg>Descargar</button>
+  </div>
+</aside>
+
+<div class="pop" id="pop"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="js/utils.js"></script>
+<script defer src="js/dom-refs.js"></script>
+<script defer src="js/state.js"></script>
+<script defer src="js/history.js"></script>
+<script defer src="js/tree.js"></script>
+<script defer src="js/storage.js"></script>
+<script defer src="js/layout.js"></script>
+<script defer src="js/camera.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/panel.js"></script>
+<script defer src="js/renderer.js"></script>
+<script defer src="js/actions.js"></script>
+<script defer src="js/editor.js"></script>
+<script defer src="js/events.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
