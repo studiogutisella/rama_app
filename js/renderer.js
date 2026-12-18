@@ -39,7 +39,7 @@
 
     const lb = el.querySelector('.label');
     if (!(S.editing && S.editing.id === n.id)) {
-      lb.textContent = n.text || '···';
+      lb.textContent = n.text || (n === S.root ? 'Escribe tu objetivo…' : '···');
       lb.classList.toggle('empty', !n.text);
     }
     el.querySelector('.ord').textContent  = String(idx + 1).padStart(2, '0');
@@ -115,6 +115,11 @@
     S.target = T;
     syncEdgeEls(E);
     cancelAnimationFrame(S.animId);
+    if (dur <= 0) {
+      S.pos = new Map(T);
+      draw();
+      return;
+    }
 
     const from = new Map();
     for (const [id, t] of T) {

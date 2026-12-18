@@ -17,6 +17,7 @@
     ta.className = 'edit';
     ta.rows      = 1;
     ta.spellcheck = false;
+    ta.placeholder = n === S.root ? 'Escribe tu objetivo…' : 'Escribe un paso…';
     ta.value     = n.text;
     let curW = clamp(lb.getBoundingClientRect().width / S.cam.z + 34, 170, 212);
     ta.style.width = curW + 'px';

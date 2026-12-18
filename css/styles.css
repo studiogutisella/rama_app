@@ -59,8 +59,9 @@ header{position:fixed;top:0;left:0;right:0;height:52px;z-index:20;display:flex;a
 .node .label.empty{color:var(--tx3)}
 .node.done{border-color:#2A3A30}
 .node.done .label{color:#77746C;text-decoration:line-through;text-decoration-color:rgba(119,116,108,.55)}
-.node.root{background:#1E1B15;border-color:rgba(224,166,75,.42)}
+.node.root{background:#1E1B15;border-color:rgba(224,166,75,.42);min-width:190px}
 .node.root .label{font-weight:600;font-size:14.5px}
+.node.root .label.empty{font-weight:500}
 .node.root::after{content:'OBJETIVO';position:absolute;top:-8px;right:12px;
   font:700 8px var(--mono);letter-spacing:.16em;color:var(--acc);background:var(--bg);padding:0 6px;border-radius:3px}
 .node.root .ord{color:var(--acc)}
@@ -109,6 +110,7 @@ header{position:fixed;top:0;left:0;right:0;height:52px;z-index:20;display:flex;a
 
 .edit{width:100%;background:transparent;border:none;outline:none;resize:none;font:inherit;color:var(--tx);
   padding:0;display:block;line-height:1.35;overflow:hidden}
+.edit::placeholder{color:var(--tx3);font-weight:400}
 .node.root .edit{font-weight:600}
 
 /* ---------- overlay: chip de dirección ---------- */
