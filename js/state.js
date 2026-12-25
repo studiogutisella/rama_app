@@ -11,19 +11,17 @@
 
   /* ---------- datos de demostración ---------- */
   function demo() {
-    return N('Subir un video a YouTube', [
-      N('Grabar el material', [
-        N('Preparar guion, equipo y locación'),
-        N('Grabar tomas y audio limpio')
+    return N('Completar un proyecto', [
+      N('Planificar', [
+        N('Definir el objetivo principal'),
+        N('Dividir en pasos pequeños')
       ]),
-      N('Editar el video', [
-        N('Cortar tomas y armar la línea de tiempo'),
-        N('Música, subtítulos y corrección de color')
+      N('Ejecutar', [
+        N('Reunir lo necesario'),
+        N('Avanzar una tarea a la vez')
       ]),
-      N('Publicar y configurar', [
-        N('Escribir título, descripción y etiquetas'),
-        N('Diseñar miniatura y tarjeta final'),
-        N('Programar fecha y visibilidad')
+      N('Revisar y cerrar', [
+        N('Verificar los detalles finales')
       ])
     ]);
   }
